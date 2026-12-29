@@ -1,0 +1,25 @@
+# Beginning C++ Game Programming - Second Edition
+
+[English](README.md) | **Italiano**
+
+## Informazioni su questo repository
+
+Questo repository è un fork di [PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition](https://github.com/PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition), il codice che accompagna il libro *Beginning C++ Game Programming - Second Edition* di John Horton, pubblicato da Packt. Il codice è distribuito con licenza MIT (file `LICENSE`, copyright 2019 Packt). Il fork non modifica il codice: aggiunge soltanto questa sezione e la pagina in italiano `README.it.md`.
+
+Il libro costruisce cinque giochi in C++ con la libreria SFML e il repository lo segue capitolo per capitolo: ogni cartella contiene il gioco com'è alla fine di quel capitolo, con le immagini, i font e i suoni che carica. Le cartelle dei capitoli contengono in tutto 164 file `.cpp` e 116 file `.h`.
+
+| Cartelle | Gioco | Contenuto |
+| --- | --- | --- |
+| `Chapter01` – `Chapter05` | Timber | Un solo sorgente, `Timber.cpp`, in due varianti: `code` (1920×1080, a schermo intero) e `low res` (finestra 960×540). Risorse in `fonts`, `graphics` e `sound`. |
+| `Chapter06` – `Chapter07` | Pong | `Pong.cpp` con la classe `Bat` (capitolo 6) e la classe `Ball` (capitolo 7). Solo sorgenti. |
+| `Chapter08` – `Chapter13` | Zombie Arena | Da 3 a 14 sorgenti: `Player`, `CreateBackground`, `TextureHolder`, `Zombie`, `CreateHorde`, `Bullet`, `Pickup`. Risorse in `graphics` e `sound`. |
+| `Chapter14` – `Chapter18` | Thomas Was Late | Una classe `Engine` divisa tra `Input.cpp`, `Update.cpp` e `Draw.cpp`, poi `Thomas`, `Bob`, `LevelManager`, `HUD`, `SoundManager` e `ParticleSystem`. Quattro file di livello in `levels`, un vertex shader e un fragment shader in `shaders`. |
+| `Chapter19`, `Chapter20-22` | Space Invaders ++ | 36 sorgenti nel capitolo 19 (schermate, pannelli dell'interfaccia, gestori dell'input, `SoundEngine`) e 76 nei capitoli 20-22, che aggiungono `GameObject` con i suoi componenti (trasformazione, grafica, aggiornamento, collisione), `LevelManager`, `PlayModeObjectLoader` e `PhysicsEnginePlayMode`. Il livello è in `world/level1`. |
+
+`Runnable Games` contiene gli eseguibili per Windows dei cinque giochi, 20 file `.exe` in tutto, con accanto le DLL di SFML e le risorse. Timber, Zombie Arena e Thomas Was Late hanno un eseguibile per capitolo (per gli ultimi due i numeri di capitolo nei nomi dei file non corrispondono alle cartelle dei capitoli di questo repository); Timber e Zombie Arena hanno anche una "Enhanced Version". Le cartelle di Pong e Space Invaders contengono anche file prodotti dalla compilazione (`.obj`, `.pdb`, `.ilk`).
+
+Il repository non ha file di soluzione o di progetto di Visual Studio, solo sorgenti e risorse. Il README originale elenca il software richiesto: Visual Studio Community 2019 e SFML.
+
+**Modifica in questo fork, 29 dicembre 2026.** `Chapter11/code/TextureHolder.h` nel repository originale era un file vuoto, quindi quel capitolo non poteva compilare. Ora è una copia dell'header del capitolo 12, il cui `TextureHolder.cpp` è identico a quello del capitolo 11. Il codice non è stato compilato: richiede SFML, che il repository non include.
+
+Il README originale, in inglese, è in [README.md](README.md).

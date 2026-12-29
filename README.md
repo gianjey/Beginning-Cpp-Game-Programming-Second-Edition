@@ -1,5 +1,29 @@
 # Beginning C++ Game Programming - Second Edition
 
+**English** | [Italiano](README.it.md)
+
+## About this repository
+
+This repository is a fork of [PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition](https://github.com/PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition), the companion code of the book *Beginning C++ Game Programming - Second Edition* by John Horton, published by Packt. The code is released under the MIT license (file `LICENSE`, copyright 2019 Packt). The fork does not change the code: it only adds this section and the Italian page `README.it.md`.
+
+The book builds five games in C++ with the SFML library, and the repository follows it chapter by chapter: each folder holds the game as it is at the end of that chapter, with the images, fonts and sounds it loads. The chapter folders contain 164 `.cpp` and 116 `.h` files in all.
+
+| Folders | Game | Content |
+| --- | --- | --- |
+| `Chapter01` – `Chapter05` | Timber | One source file, `Timber.cpp`, in two variants: `code` (1920×1080, full screen) and `low res` (960×540 window). Assets in `fonts`, `graphics` and `sound`. |
+| `Chapter06` – `Chapter07` | Pong | `Pong.cpp` with the `Bat` class (chapter 6) and the `Ball` class (chapter 7). Source files only. |
+| `Chapter08` – `Chapter13` | Zombie Arena | From 3 to 14 source files: `Player`, `CreateBackground`, `TextureHolder`, `Zombie`, `CreateHorde`, `Bullet`, `Pickup`. Assets in `graphics` and `sound`. |
+| `Chapter14` – `Chapter18` | Thomas Was Late | An `Engine` class split over `Input.cpp`, `Update.cpp` and `Draw.cpp`, then `Thomas`, `Bob`, `LevelManager`, `HUD`, `SoundManager` and `ParticleSystem`. Four level files in `levels`, a vertex shader and a fragment shader in `shaders`. |
+| `Chapter19`, `Chapter20-22` | Space Invaders ++ | 36 source files in chapter 19 (screens, UI panels, input handlers, `SoundEngine`) and 76 in chapters 20-22, which add `GameObject` with its components (transform, graphics, update, collider), `LevelManager`, `PlayModeObjectLoader` and `PhysicsEnginePlayMode`. The level is in `world/level1`. |
+
+`Runnable Games` contains Windows executables of the five games, 20 `.exe` files in all, with the SFML DLLs and the assets beside them. Timber, Zombie Arena and Thomas Was Late have one executable per chapter (for the last two, the chapter numbers in the file names do not match the chapter folders of this repository); Timber and Zombie Arena also have an "Enhanced Version". The Pong and Space Invaders folders also hold build output (`.obj`, `.pdb`, `.ilk`).
+
+The repository has no Visual Studio solution or project files, only sources and assets. The original README below lists the required software: Visual Studio Community 2019 and SFML.
+
+**Change in this fork, 29 December 2026.** `Chapter11/code/TextureHolder.h` was an empty file in the original repository, so that chapter could not compile. It is now a copy of the header of chapter 12, whose `TextureHolder.cpp` is identical to chapter 11's. The code was not built: it needs SFML, which the repository does not include.
+
+---
+
 <a href="https://www.packtpub.com/game-development/beginning-c-20-game-programming-second-edition?utm_source=github&utm_medium=repository&utm_campaign=9781838648572"><img src="https://www.packtpub.com/media/catalog/product/cache/4cdce5a811acc0d2926d7f857dceb83b/9/7/9781838648572-original.png" alt="Beginning C++ Game Programming - Second Edition" height="256px" align="right"></a>
 
 This is the code repository for [Beginning C++ Game Programming - Second Edition](https://www.packtpub.com/game-development/beginning-c-20-game-programming-second-edition?utm_source=github&utm_medium=repository&utm_campaign=9781838648572), published by Packt.
