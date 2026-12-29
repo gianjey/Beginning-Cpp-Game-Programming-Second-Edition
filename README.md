@@ -20,7 +20,9 @@ The book builds five games in C++ with the SFML library, and the repository foll
 
 The repository has no Visual Studio solution or project files, only sources and assets. The original README below lists the required software: Visual Studio Community 2019 and SFML.
 
-**Change in this fork, 29 December 2026.** `Chapter11/code/TextureHolder.h` was an empty file in the original repository, so that chapter could not compile. It is now a copy of the header of chapter 12, whose `TextureHolder.cpp` is identical to chapter 11's. The code was not built: it needs SFML, which the repository does not include.
+**Change in this fork, 29 December 2026.** `Chapter11/code/TextureHolder.h` was an empty file in the original repository, so that chapter could not compile. It is now a copy of the header of chapter 12, whose `TextureHolder.cpp` is identical to chapter 11's.
+
+**Build check, 29 December 2026.** The 25 folders that hold a program (`code` and `low res` in chapters 1 to 5, then one per chapter up to `Chapter20-22`) were compiled in a copy of the repository, each with all its `.cpp` files, using the Visual Studio 2026 command-line compiler (MSVC 14.52, x64, `/std:c++17 /EHsc /MD /W3`) and the official SFML 2.5.1 package for Visual C++ 15 (64-bit), linking `sfml-graphics`, `sfml-window`, `sfml-system`, `sfml-audio` and `sfml-network`. All 25 compile and link without errors, chapter 11 included, with 519 warnings in all, nearly all of them conversions between numeric types. Two warnings point at likely defects in the original code, left as they are: `populateEmitters` in chapters 17 and 18 calls `vSoundEmitters.empty()` where the comment says the vector is to be emptied, and `GameObject::getEncompassingRectCollider` in `Chapter20-22` returns no value when the object has no collider. The programs were not started.
 
 ---
 
