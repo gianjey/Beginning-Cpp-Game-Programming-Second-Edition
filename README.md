@@ -4,9 +4,13 @@
 
 ## About this repository
 
-This repository is a fork of [PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition](https://github.com/PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition), the companion code of the book *Beginning C++ Game Programming - Second Edition* by John Horton, published by Packt. The code is released under the MIT license (file `LICENSE`, copyright 2019 Packt). The fork does not change the code: it only adds this section and the Italian page `README.it.md`.
+<img src="images/book-cover.jpg" width="180" align="right" alt="Cover of the book Beginning C++ Game Programming, Second Edition, by John Horton, Packt">
+
+This repository is a fork of [PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition](https://github.com/PacktPublishing/Beginning-Cpp-Game-Programming-Second-Edition), the companion code of the book *Beginning C++ Game Programming - Second Edition* by John Horton, published by Packt in 2019 (ISBN 978-1-83864-857-2). The code is released under the MIT license (file `LICENSE`, copyright 2019 Packt). Apart from the one correction described below, the fork does not change the code: it adds this section, the Italian page `README.it.md` and the pictures in `images`.
 
 The book builds five games in C++ with the SFML library, and the repository follows it chapter by chapter: each folder holds the game as it is at the end of that chapter, with the images, fonts and sounds it loads. The chapter folders contain 164 `.cpp` and 116 `.h` files in all.
+
+<br clear="right">
 
 | Folders | Game | Content |
 | --- | --- | --- |
@@ -16,13 +20,44 @@ The book builds five games in C++ with the SFML library, and the repository foll
 | `Chapter14` – `Chapter18` | Thomas Was Late | An `Engine` class split over `Input.cpp`, `Update.cpp` and `Draw.cpp`, then `Thomas`, `Bob`, `LevelManager`, `HUD`, `SoundManager` and `ParticleSystem`. Four level files in `levels`, a vertex shader and a fragment shader in `shaders`. |
 | `Chapter19`, `Chapter20-22` | Space Invaders ++ | 36 source files in chapter 19 (screens, UI panels, input handlers, `SoundEngine`) and 76 in chapters 20-22, which add `GameObject` with its components (transform, graphics, update, collider), `LevelManager`, `PlayModeObjectLoader` and `PhysicsEnginePlayMode`. The level is in `world/level1`. |
 
+<table>
+<tr>
+<td align="center"><img src="images/timber-start.png" width="420" alt="Timber start screen: the tree, the lumberjack, a gravestone and the text Press Enter to start"><br>Timber (<code>Chapter05/low res</code>): start screen</td>
+<td align="center"><img src="images/timber-gameplay.png" width="420" alt="Timber during a game: branches on the tree, score 4 and the red time bar"><br>Timber: a game in progress</td>
+</tr>
+<tr>
+<td align="center"><img src="images/pong-gameplay.png" width="420" alt="Pong: black screen with the bat at the bottom, the ball, score and lives"><br>Pong (<code>Chapter07</code>)</td>
+<td align="center"><img src="images/zombie-arena-start.png" width="420" alt="Zombie Arena start screen with the text Press Enter to play"><br>Zombie Arena (<code>Chapter13</code>): start screen</td>
+</tr>
+<tr>
+<td align="center"><img src="images/zombie-arena-gameplay.png" width="420" alt="Zombie Arena: the walled arena seen from above with the player, zombies, ammunition, health bar, wave and zombie counters"><br>Zombie Arena: the first wave</td>
+<td align="center"><img src="images/thomas-was-late-gameplay.jpg" width="420" alt="Thomas Was Late: a character on a platform, level number and time left"><br>Thomas Was Late (<code>Chapter18</code>): level 1</td>
+</tr>
+<tr>
+<td align="center"><img src="images/space-invaders-select-screen.png" width="420" alt="Space Invaders ++ select screen with the Play and Quit buttons"><br>Space Invaders ++ (<code>Chapter20-22</code>): select screen</td>
+<td></td>
+</tr>
+</table>
+
+*Screenshots taken on 30 December 2026 from the windows of the programs built from this repository; details in the run check below.*
+
 `Runnable Games` contains Windows executables of the five games, 20 `.exe` files in all, with the SFML DLLs and the assets beside them. Timber, Zombie Arena and Thomas Was Late have one executable per chapter (for the last two, the chapter numbers in the file names do not match the chapter folders of this repository); Timber and Zombie Arena also have an "Enhanced Version". The Pong and Space Invaders folders also hold build output (`.obj`, `.pdb`, `.ilk`).
 
 The repository has no Visual Studio solution or project files, only sources and assets. The original README below lists the required software: Visual Studio Community 2019 and SFML.
 
 **Change in this fork, 29 December 2026.** `Chapter11/code/TextureHolder.h` was an empty file in the original repository, so that chapter could not compile. It is now a copy of the header of chapter 12, whose `TextureHolder.cpp` is identical to chapter 11's.
 
-**Build check, 29 December 2026.** The 25 folders that hold a program (`code` and `low res` in chapters 1 to 5, then one per chapter up to `Chapter20-22`) were compiled in a copy of the repository, each with all its `.cpp` files, using the Visual Studio 2026 command-line compiler (MSVC 14.52, x64, `/std:c++17 /EHsc /MD /W3`) and the official SFML 2.5.1 package for Visual C++ 15 (64-bit), linking `sfml-graphics`, `sfml-window`, `sfml-system`, `sfml-audio` and `sfml-network`. All 25 compile and link without errors, chapter 11 included, with 519 warnings in all, nearly all of them conversions between numeric types. Two warnings point at likely defects in the original code, left as they are: `populateEmitters` in chapters 17 and 18 calls `vSoundEmitters.empty()` where the comment says the vector is to be emptied, and `GameObject::getEncompassingRectCollider` in `Chapter20-22` returns no value when the object has no collider. The programs were not started.
+**Build check, 29 December 2026.** The 25 folders that hold a program (`code` and `low res` in chapters 1 to 5, then one per chapter up to `Chapter20-22`) were compiled in a copy of the repository, each with all its `.cpp` files, using the Visual Studio 2026 command-line compiler (MSVC 14.52, x64, `/std:c++17 /EHsc /MD /W3`) and the official SFML 2.5.1 package for Visual C++ 15 (64-bit), linking `sfml-graphics`, `sfml-window`, `sfml-system`, `sfml-audio` and `sfml-network`. All 25 compile and link without errors, chapter 11 included, with 519 warnings in all, nearly all of them conversions between numeric types. Two warnings point at likely defects in the original code, left as they are: `populateEmitters` in chapters 17 and 18 calls `vSoundEmitters.empty()` where the comment says the vector is to be emptied, and `GameObject::getEncompassingRectCollider` in `Chapter20-22` returns no value when the object has no collider.
+
+**Run check, 30 December 2026.** Five of the programs built the day before were started, one per game: `Chapter05/low res` (Timber), `Chapter07` (Pong), `Chapter13` (Zombie Arena), `Chapter18` (Thomas Was Late) and `Chapter20-22` (Space Invaders ++). Each ran from a folder holding the executable, the SFML 2.5.1 DLLs and the asset folders of its chapter. Three of these chapters lack a file that the code loads: `Chapter07` and `Chapter13` have no `fonts` folder, although their code loads `fonts/DS-DIGI.ttf` and `fonts/zombiecontrol.ttf` (`Chapter13` also reads `gamedata/scores.txt`), and the `fonts` folder of `Chapter18` holds only a `README.txt`, while the code loads `fonts/Roboto-Light.ttf`. For this run the three fonts were copied from the matching folders of `Runnable Games`.
+
+- Timber shows "Press Enter to start!"; Enter starts the game and the left and right arrow keys chop the tree (the score rises).
+- Pong shows the bat, the moving ball, the score and the lives.
+- Zombie Arena shows the start screen; Enter leads to the list of upgrades and the 1 key to the arena, with the first wave of zombies.
+- Thomas Was Late shows "Press Enter when ready!"; Enter starts level 1 and the timer counts down.
+- Space Invaders ++ shows the select screen with the Play and Quit buttons, which were not clicked.
+
+The sound was not checked (the programs ran with the audio output disabled). The other 20 programs built on 29 December and the executables in `Runnable Games` were not started.
 
 ---
 
